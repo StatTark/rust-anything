@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- `app shadow --keep` names the repository in the `app record` command it prints for the kept
+  requests. Before, it printed `app record --inputs <file>`, which reads `.`, so run from any
+  folder but the repository root it was refused with "give the command that runs the original
+  after `--`" (#1702 by @XiaoBinGan).
+- `app replay --redact` hides the path of each distinct difference too, as `diff --redact` does.
+  Before, `groups[].path` in `--json` and the distinct differences in `replay-report.md` kept a
+  key such as an email address that the failures already hid (#1703 by @XiaoBinGan).
 - PowerShell: `[System.Console]::` counts as printing, like `[Console]::`, so `bridge` keeps a
   function that writes through the full type name in PowerShell (#1694 by @XiaoBinGan).
 - `selftest --lang`: `--help` lists only `ts` and `python`, the languages with a built-in
@@ -16,6 +23,10 @@
   (#1663).
 - CLI: `-V --json` and `--json -V` now print the same version and schemas as `--version --json`
   (#1664).
+- `map --write` (also with `--check`) refuses a folder with nothing to map (no source of a
+  supported language and nothing else to list) and exits 2, instead of creating
+  `rust/PORT_MAP.md` that holds only the "Nothing to map" line. A map written before is left as
+  it was, and the error says so (#1707 by @Plastic-time).
 - `--float-tolerance` compares a float with a whole value, which Python records as
   `{"$float": "1.0"}`, like any other float. Before, `1.0` against `0.9999999999999999` failed
   while `0.6000000000000001` against `0.6` passed (#1669).
