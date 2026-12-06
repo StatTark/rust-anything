@@ -49,7 +49,7 @@ impl Kind {
     pub fn label_for(self, lang: crate::lang::Lang) -> &'static str {
         match (self, Bridge::for_lang(lang)) {
             (Kind::Ffi, Bridge::Cgo) => "cgo, a JSON dispatcher",
-            (Kind::Ffi, Bridge::Magnus) => "magnus, a JSON dispatcher",
+            (Kind::Ffi, Bridge::Magnus) => "magnus",
             (Kind::Ffi, Bridge::Jni) => "JNI, a JSON dispatcher",
             _ => self.label(),
         }
@@ -3067,7 +3067,7 @@ mod tests {
     #[test]
     fn bridge_labels_name_the_language_bridge() {
         use crate::lang::Lang;
-        assert_eq!(Kind::Ffi.label_for(Lang::Ruby), "magnus, a JSON dispatcher");
+        assert_eq!(Kind::Ffi.label_for(Lang::Ruby), "magnus");
         assert_eq!(Kind::Ffi.label_for(Lang::Go), "cgo, a JSON dispatcher");
         assert_eq!(Kind::Ffi.label_for(Lang::Kotlin), "JNI, a JSON dispatcher");
         assert_eq!(Kind::Ffi.label_for(Lang::Php), "a JSON dispatcher");
@@ -3815,7 +3815,7 @@ mod tests {
             .unwrap();
             readme(&manifest)
         };
-        assert!(readme("ruby").contains("bridged with magnus, a JSON dispatcher"));
+        assert!(readme("ruby").contains("bridged with magnus"));
         assert!(readme("go").contains("bridged with cgo, a JSON dispatcher"));
         assert!(readme("kotlin").contains("bridged with JNI, a JSON dispatcher"));
         assert!(readme("php").contains("bridged with a JSON dispatcher"));
